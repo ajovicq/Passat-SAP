@@ -4,3 +4,9 @@ author: "Antonio Jović"
 date: "2026-12-06"
 output: pdf_document
 ---
+# stalni dataset koji se neće mijenjati, nakon svake izmjene
+# varijable dataset, ponovno joj saljemo dataset_original
+
+dataset_original <- read.csv("data/dataset.csv")
+
+dataset <- dataset_original
