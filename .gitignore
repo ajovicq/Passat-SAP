@@ -56,4 +56,4 @@ src/*.dll
 .Rproj.user
 
 # Ignoriraj dataset
-/data/dataset.csv
+projekt/data/dataset.csv
