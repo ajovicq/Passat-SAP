@@ -1,0 +1,99 @@
+---
+title: "Izvjestaj-Domljanovic"
+author: "Ivan Domljanovic"
+date: "2026-12-12"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# stalni dataset koji se neće mijenjati, nakon svake izmjene
+# varijable dataset, ponovno joj saljemo dataset_original
+
+dataset_original <- read.csv("data/dataset.csv")
+
+dataset <- dataset_original
+
+Pokusavam pronaci nekakvu korelaciju izmedu popularnosti knjige po broju ljudi koji su je ocijenili (numRatings) i popularnosti knjige po prosjecnoj ocjeni (rating).
+
+```{r cars}
+books <- read.csv("projekt/data/dataset.csv")
+```
+
+
+
+## R Markdown
+
+This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+
+When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+
+```{r cars}
+summary(cars)
+```
+
+## Including Plots
+
+You can also embed plots, for example:
+
+```{r pressure, echo=FALSE}
+plot(pressure)
+```
+
+
+```{r scatter-plot, echo = FALSE, fig.width = 6, fig.height = 4, fig.align = "center", fig.cap = "rating vs numRatings bez trimanja"}
+library(ggplot2)
+
+ggplot(books, aes(x = rating, y = numRatings)) +
++     geom_point(size = 2.5, alpha = 0.85, color = red) +
++     labs(
++         title = "Book popularity vs Rating",
++         x = "Book Rating",
++         y = "Book Popularity"
++     ) +
++     theme_minimal()
+```
+
+Izbacivanje donjih 5% najgore ocijenjenih knjiga
+
+```{r}
+books_lowerratingtrim <- books |> filter(!is.na(rating),
++                         rating >= quantile(rating, 0.05, na.rm = TRUE))
+```
+```{r scatter-plot, echo = FALSE, fig.width = 6, fig.height = 4, fig.align = "center", fig.cap = "rating vs numRatings uz 5% trim na rating"}
+library(ggplot2)
+
+ggplot(books_lowerratingtrim, aes(x = rating, y = numRatings)) +
++     geom_point(size = 2.5, alpha = 0.85, color = red) +
++     labs(
++         title = "Book popularity vs Rating",
++         x = "Book Rating",
++         y = "Book Popularity"
++     ) +
++     theme_minimal()
+```
+
+Izbacivanje donjih i gornjih 5% za rating i numRatings
+
+```{r}
+books_ratingpoptrim <- books |> filter(!is.na(rating),
++                            rating >= quantile(rating, 0.05, na.rm = TRUE),
++                            rating <= quantile(rating, 0.95, na.rm = TRUE),
++                            numRatings >= quantile(numRatings, 0.05, na.rm = TRUE),
++                            numRatings <= quantile(numRatings, 0.95, na.rm = TRUE))
+```
+```{r scatter-plot, echo = FALSE, fig.width = 6, fig.height = 4, fig.align = "center", fig.cap = "rating vs numRatings uz 5% trim na rating"}
+library(ggplot2)
+
+ggplot(books_ratingpoptrim, aes(x = rating, y = numRatings)) +
++     geom_point(size = 2.5, alpha = 0.85, color = red) +
++     labs(
++         title = "Book popularity vs Rating",
++         x = "Book Rating",
++         y = "Book Popularity"
++     ) +
++     theme_minimal()
+```
+Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
