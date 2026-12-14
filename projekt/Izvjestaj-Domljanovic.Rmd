@@ -16,30 +16,17 @@ dataset_original <- read.csv("data/dataset.csv")
 
 dataset <- dataset_original
 
+setting, awards, edition, characters su 80+% prazne vrijednosti, isbn, description, coverImg vjerojatno nisu korisni podaci donji kod stvara novu csv datoteku bez tih stupaca
+```{r}
+books_slim = select(books, -c("isbn", "description", "edition", "coverImg", "setting", "awards", "characters"))
+books_slim$price <- as.numeric(books_slim$price)
+write.csv(books_slim, "projekt/data/books_slim.csv", row.names = FALSE)
+```
+
 Pokusavam pronaci nekakvu korelaciju izmedu popularnosti knjige po broju ljudi koji su je ocijenili (numRatings) i popularnosti knjige po prosjecnoj ocjeni (rating).
 
-```{r cars}
+```{r}
 books <- read.csv("projekt/data/dataset.csv")
-```
-
-
-
-## R Markdown
-
-This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
-
-When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
-
-```{r cars}
-summary(cars)
-```
-
-## Including Plots
-
-You can also embed plots, for example:
-
-```{r pressure, echo=FALSE}
-plot(pressure)
 ```
 
 
@@ -95,5 +82,23 @@ ggplot(books_ratingpoptrim, aes(x = rating, y = numRatings)) +
 +         y = "Book Popularity"
 +     ) +
 +     theme_minimal()
+```
+
+## R Markdown
+
+This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+
+When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+
+```{r cars}
+summary(cars)
+```
+
+## Including Plots
+
+You can also embed plots, for example:
+
+```{r pressure, echo=FALSE}
+plot(pressure)
 ```
 Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.

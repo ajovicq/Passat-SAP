@@ -57,3 +57,4 @@ src/*.dll
 
 # Ignoriraj dataset
 projekt/data/dataset.csv
+projekt/data/*.csv
