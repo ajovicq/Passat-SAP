@@ -24,6 +24,21 @@ books_slim$price <- as.numeric(books_slim$price)
 write.csv(books_slim, "projekt/data/books_slim.csv", row.names = FALSE)
 ```
 
+sljedeci kod dodaje stupac genres_vec u kojem su zanrovi spemljeni kao vektor stringova(character) za laksi pristup
+```{r}
+library(stringr)
+books_slim$genres_vec <- lapply(
++     str_extract_all(books_slim$genres, "'[^']*'"),
++     function(x) gsub("^'|'$", "", x))
+```
+
+sljedeci kod dodaje stupac ratingsByStars_vec u kojem je broj ocjena po zvijezdicama spemljen kao vektor brojeva(double) za laksi pristup
+```{r}
+library(stringr)
+ books_slim$ratingsByStars_vec <- lapply(
++     str_extract_all(books_slim$ratingsByStars, "'[^']*'"),
++     function(x) as.numeric(gsub("^'|'$", "", x)))
+```
 Pokusavam pronaci nekakvu korelaciju izmedu popularnosti knjige po broju ljudi koji su je ocijenili (numRatings) i popularnosti knjige po prosjecnoj ocjeni (rating).
 
 
