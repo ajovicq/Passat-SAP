@@ -18,16 +18,13 @@ dataset <- dataset_original
 
 setting, awards, edition, characters su 80+% prazne vrijednosti, isbn, description, coverImg vjerojatno nisu korisni podaci donji kod stvara novu csv datoteku bez tih stupaca
 ```{r}
+books <- read.csv("projekt/data/dataset.csv")
 books_slim = select(books, -c("isbn", "description", "edition", "coverImg", "setting", "awards", "characters"))
 books_slim$price <- as.numeric(books_slim$price)
 write.csv(books_slim, "projekt/data/books_slim.csv", row.names = FALSE)
 ```
 
 Pokusavam pronaci nekakvu korelaciju izmedu popularnosti knjige po broju ljudi koji su je ocijenili (numRatings) i popularnosti knjige po prosjecnoj ocjeni (rating).
-
-```{r}
-books <- read.csv("projekt/data/dataset.csv")
-```
 
 
 ```{r scatter-plot, echo = FALSE, fig.width = 6, fig.height = 4, fig.align = "center", fig.cap = "rating vs numRatings bez trimanja"}
